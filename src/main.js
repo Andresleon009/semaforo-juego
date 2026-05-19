@@ -2,44 +2,52 @@ import Phaser from 'phaser'
 
 const situaciones = [
   {
-    texto: 'Una niña abraza a su madre',
+    texto: 'Una mamá abraza a su niña',
     imagen: 'abrazo-mama',
-    feedback: 'El cariño puede hacernos sentir seguros.'
+    reflexion:
+      'Algunas acciones pueden hacernos sentir cariño, seguridad y confianza.'
   },
+
+  {
+    texto: 'Un papá juega con su hijo',
+    imagen: 'abrazo-papa',
+    reflexion:
+      'Jugar y compartir con respeto puede hacernos sentir felices.'
+  },
+
   {
     texto: 'Una bicicleta',
     imagen: 'bicicleta',
-    feedback: 'Hay cosas que pueden hacernos sentir felices.'
+    reflexion:
+      'Hay cosas que pueden darnos alegría y hacernos sentir bien.'
   },
+
   {
     texto: 'Una pelota',
     imagen: 'pelota',
-    feedback: 'Jugar puede ser divertido y seguro.'
+    reflexion:
+      'Jugar puede ser divertido y ayudarnos a compartir con otras niñas y niños.'
   },
-  {
-    texto: 'Niños abrazando a su padre',
-    imagen: 'abrazo-papa',
-    feedback: 'El afecto y respeto son importantes.'
-  },
-  {
-    texto: 'Helados',
-    imagen: 'helado',
-    feedback: 'Algunas cosas nos hacen sentir bien.'
-  },
-  {
-    texto: 'Un hombre golpeando a una mujer',
-    imagen: 'violencia-mujer',
-    feedback: 'La violencia puede hacer daño.'
-  },
+
   {
     texto: 'Un niño empuja a otro niño',
     imagen: 'empujon',
-    feedback: 'Nadie debería hacer daño a otros.'
+    reflexion:
+      'Algunas acciones pueden hacernos sentir incómodos, tristes o asustados.'
   },
+
   {
     texto: 'Una niña es jalada de la oreja',
     imagen: 'oreja',
-    feedback: 'Si algo duele o incomoda, puedes pedir ayuda.'
+    reflexion:
+      'Si algo duele o incomoda, puedes hablar con una persona adulta de confianza.'
+  },
+
+  {
+    texto: 'Un hombre intenta golpear a una mujer',
+    imagen: 'violencia-mujer',
+    reflexion:
+      'Todas y todos merecemos respeto y vivir sin violencia.'
   }
 ]
 
@@ -53,59 +61,136 @@ class Inicio extends Phaser.Scene {
 
   create() {
 
-    this.add.rectangle(
-      400,
-      300,
-      800,
-      600,
-      0xdff6ff
+    indice = 0
+
+    // Cielo
+    this.add.rectangle(400, 220, 800, 450, 0xbde0fe)
+
+    // Suelo
+    this.add.rectangle(400, 560, 800, 120, 0x95d5b2)
+
+    // Sol
+    this.add.circle(700, 90, 55, 0xffd166)
+
+    // Nubes
+    this.crearNube(130, 100)
+    this.crearNube(600, 150)
+
+    // Vías
+    this.add.rectangle(400, 520, 800, 18, 0x6c757d)
+
+    for (let i = 0; i < 800; i += 70) {
+      this.add.rectangle(i, 520, 30, 10, 0x8d6e63)
+    }
+
+    // Sombra
+    const sombra = this.add.rectangle(
+      410,
+      310,
+      650,
+      360,
+      0x000000,
+      0.08
     )
 
+    sombra.setDepth(-1)
+
+    // Caja principal
+    const panel = this.add.rectangle(
+      400,
+      300,
+      650,
+      360,
+      0xfffdf7
+    )
+
+    panel.setStrokeStyle(5, 0xa8dadc)
+
+    // Título
     this.add.text(
+      115,
       120,
-      120,
-      'El Semáforo de los\nSentimientos',
+      '🚂 Trencito de la Igualdad',
       {
-        fontSize: '48px',
-        color: '#1b4965',
-        align: 'center',
+        fontSize: '42px',
+        color: '#1d3557',
         fontStyle: 'bold'
       }
     )
 
+    // Subtítulo
     this.add.text(
-      170,
-      260,
-      'Aprendamos a reconocer\nsituaciones seguras y peligrosas',
+      250,
+      185,
+      'Estación 3: El Semáforo',
       {
-        fontSize: '28px',
-        color: '#444',
-        align: 'center'
+        fontSize: '26px',
+        color: '#457b9d',
+        fontStyle: 'bold'
       }
     )
 
-    const boton = this.add.rectangle(
+    // Texto inicio
+    this.add.text(
+      165,
+      250,
+      'Chucu chucu...\n\nHoy viajaremos juntas y juntos\npara reconocer situaciones\nque pueden hacernos sentir\nfelices, confundidos o incómodos.',
+      {
+        fontSize: '23px',
+        color: '#444',
+        align: 'center',
+        lineSpacing: 12
+      }
+    )
+
+    // Botón
+    const boton = this.add.circle(
       400,
-      430,
-      260,
-      90,
+      500,
+      82,
       0x8ac926
     ).setInteractive()
 
+    boton.setStrokeStyle(6, 0xffffff)
+
+    // Brillo
+    this.add.circle(
+      375,
+      470,
+      18,
+      0xffffff,
+      0.35
+    )
+
     this.add.text(
-      320,
-      405,
-      'COMENZAR',
+      338,
+      485,
+      'INICIAR',
       {
-        fontSize: '32px',
+        fontSize: '30px',
         color: '#fff',
         fontStyle: 'bold'
       }
     )
 
+    boton.on('pointerover', () => {
+      boton.setScale(1.05)
+    })
+
+    boton.on('pointerout', () => {
+      boton.setScale(1)
+    })
+
     boton.on('pointerdown', () => {
       this.scene.start('Juego')
     })
+  }
+
+  crearNube(x, y) {
+
+    this.add.circle(x, y, 32, 0xffffff)
+    this.add.circle(x + 35, y, 42, 0xffffff)
+    this.add.circle(x + 70, y, 30, 0xffffff)
   }
 }
 
@@ -118,83 +203,194 @@ class Juego extends Phaser.Scene {
   preload() {
 
     this.load.image('abrazo-mama', 'images/abrazo-mama.jpg')
+    this.load.image('abrazo-papa', 'images/abrazo-papa.jpg')
     this.load.image('bicicleta', 'images/bicicleta.jpg')
     this.load.image('pelota', 'images/pelota.jpg')
-    this.load.image('abrazo-papa', 'images/abrazo-papa.jpg')
-    this.load.image('helado', 'images/helado.jpg')
-    this.load.image('violencia-mujer', 'images/violencia-mujer.jpg')
     this.load.image('empujon', 'images/empujon.jpg')
     this.load.image('oreja', 'images/oreja.jpg')
+    this.load.image('violencia-mujer', 'images/violencia-mujer.jpg')
   }
 
   create() {
 
-    this.add.rectangle(
+    // Fondo
+    this.add.rectangle(400, 220, 800, 450, 0xbde0fe)
+
+    // Césped
+    this.add.rectangle(400, 560, 800, 120, 0x95d5b2)
+
+    // Sol
+    this.add.circle(700, 90, 55, 0xffd166)
+
+    // Nubes
+    this.crearNube(120, 90)
+    this.crearNube(570, 150)
+
+    // Vías
+    this.add.rectangle(400, 520, 800, 18, 0x6c757d)
+
+    for (let i = 0; i < 800; i += 70) {
+      this.add.rectangle(i, 520, 30, 10, 0x8d6e63)
+    }
+
+    // Sombra
+    const sombra = this.add.rectangle(
+      410,
+      310,
+      700,
       400,
-      300,
-      800,
-      600,
-      0xdff6ff
+      0x000000,
+      0.08
     )
 
+    sombra.setDepth(-1)
+
+    // Caja principal
+    const panel = this.add.rectangle(
+      400,
+      300,
+      700,
+      400,
+      0xfffdf7
+    )
+
+    panel.setStrokeStyle(5, 0xa8dadc)
+
+    // Encabezado
     this.add.text(
-      120,
-      20,
-      'El Semáforo de los Sentimientos',
+      50,
+      30,
+      '🚂 Trencito de la Igualdad',
       {
-        fontSize: '30px',
-        color: '#1b4965',
+        fontSize: '28px',
+        color: '#1d3557',
         fontStyle: 'bold'
       }
     )
 
+    this.add.text(
+      420,
+      65,
+      'Estación 3: El Semáforo',
+      {
+        fontSize: '18px',
+        color: '#457b9d',
+        fontStyle: 'bold'
+      }
+    )
+
+    // Contador
     const contador = this.add.text(
-      700,
+      680,
       25,
       '',
       {
-        fontSize: '22px',
-        color: '#444'
+        fontSize: '20px',
+        color: '#555'
       }
     )
 
-    this.add.rectangle(
-      400,
-      270,
-      700,
-      390,
-      0xffffff
-    ).setStrokeStyle(3, 0xb5d6e6)
-
+    // Situación
     const textoSituacion = this.add.text(
-      140,
-      90,
+      110,
+      95,
       '',
       {
-        fontSize: '26px',
+        fontSize: '28px',
         color: '#222',
         align: 'center',
-        wordWrap: { width: 520 }
+        wordWrap: { width: 580 }
       }
     )
 
+    // Marco
+    const marco = this.add.rectangle(
+      400,
+      255,
+      290,
+      200,
+      0xffffff
+    )
+
+    marco.setStrokeStyle(4, 0xd9d9d9)
+
+    // Imagen
     const imagen = this.add.image(
       400,
-      240,
+      255,
       'abrazo-mama'
     )
 
-    imagen.setScale(0.18)
+    // ESCALA MÁS PEQUEÑA
+    imagen.setScale(0.20)
 
+    // Feedback
     const feedback = this.add.text(
-      140,
-      390,
+      120,
+      395,
       '',
       {
-        fontSize: '22px',
+        fontSize: '20px',
+        color: '#444',
+        align: 'center',
+        wordWrap: { width: 580 },
+        lineSpacing: 8
+      }
+    )
+
+    // Botones
+    const rojo = this.crearBoton(
+      220,
+      520,
+      0xff595e
+    )
+
+    const amarillo = this.crearBoton(
+      400,
+      520,
+      0xffca3a
+    )
+
+    const verde = this.crearBoton(
+      580,
+      520,
+      0x8ac926
+    )
+
+    // Textos botones
+    const textoRojo = this.add.text(
+      168,
+      505,
+      'NO ME\nGUSTA',
+      {
+        fontSize: '18px',
+        color: '#fff',
+        align: 'center',
+        fontStyle: 'bold'
+      }
+    )
+
+    const textoAmarillo = this.add.text(
+      360,
+      505,
+      'A\nVECES',
+      {
+        fontSize: '18px',
         color: '#333',
         align: 'center',
-        wordWrap: { width: 520 }
+        fontStyle: 'bold'
+      }
+    )
+
+    const textoVerde = this.add.text(
+      535,
+      505,
+      'SÍ ME\nGUSTA',
+      {
+        fontSize: '18px',
+        color: '#fff',
+        align: 'center',
+        fontStyle: 'bold'
       }
     )
 
@@ -203,14 +399,27 @@ class Juego extends Phaser.Scene {
       if (indice >= situaciones.length) {
 
         textoSituacion.setText(
-          '¡Gracias por participar!'
+          '¡Terminamos esta parada del viaje!'
         )
+
+        textoSituacion.setPosition(170, 140)
 
         feedback.setText(
-          'Tus emociones son importantes 💛'
+          'Todas y todos merecemos respeto.\n\nTus emociones son importantes.\n\nSi algo te hace sentir mal,\npuedes hablar con una persona adulta de confianza.'
         )
 
+        feedback.setPosition(120, 240)
+
         imagen.setVisible(false)
+        marco.setVisible(false)
+
+        rojo.setVisible(false)
+        amarillo.setVisible(false)
+        verde.setVisible(false)
+
+        textoRojo.setVisible(false)
+        textoAmarillo.setVisible(false)
+        textoVerde.setVisible(false)
 
         contador.setText('Final')
 
@@ -218,6 +427,9 @@ class Juego extends Phaser.Scene {
       }
 
       const actual = situaciones[indice]
+
+      textoSituacion.setPosition(110, 95)
+      feedback.setPosition(120, 395)
 
       textoSituacion.setText(
         actual.texto
@@ -227,7 +439,11 @@ class Juego extends Phaser.Scene {
         actual.imagen
       )
 
-      imagen.setScale(0.18)
+      // Mantener proporción
+      imagen.setScale(0.20)
+
+      imagen.setVisible(true)
+      marco.setVisible(true)
 
       feedback.setText('')
 
@@ -236,69 +452,15 @@ class Juego extends Phaser.Scene {
       )
     }
 
-    const rojo = this.add.circle(
-      230,
-      500,
-      55,
-      0xff595e
-    ).setInteractive()
-
-    const amarillo = this.add.circle(
-      400,
-      500,
-      55,
-      0xffca3a
-    ).setInteractive()
-
-    const verde = this.add.circle(
-      570,
-      500,
-      55,
-      0x8ac926
-    ).setInteractive()
-
-    this.add.text(
-      205,
-      485,
-      'NO',
-      {
-        fontSize: '24px',
-        color: '#fff',
-        fontStyle: 'bold'
-      }
-    )
-
-    this.add.text(
-      360,
-      485,
-      'DUDO',
-      {
-        fontSize: '18px',
-        color: '#000',
-        fontStyle: 'bold'
-      }
-    )
-
-    this.add.text(
-      548,
-      485,
-      'SÍ',
-      {
-        fontSize: '24px',
-        color: '#fff',
-        fontStyle: 'bold'
-      }
-    )
-
     const responder = () => {
 
       feedback.setText(
-        situaciones[indice].feedback
+        situaciones[indice].reflexion
       )
 
       indice++
 
-      this.time.delayedCall(1800, () => {
+      this.time.delayedCall(2600, () => {
         cargarSituacion()
       })
     }
@@ -308,6 +470,44 @@ class Juego extends Phaser.Scene {
     verde.on('pointerdown', responder)
 
     cargarSituacion()
+  }
+
+  crearNube(x, y) {
+
+    this.add.circle(x, y, 32, 0xffffff)
+    this.add.circle(x + 35, y, 42, 0xffffff)
+    this.add.circle(x + 70, y, 30, 0xffffff)
+  }
+
+  crearBoton(x, y, color) {
+
+    const boton = this.add.circle(
+      x,
+      y,
+      60,
+      color
+    ).setInteractive()
+
+    boton.setStrokeStyle(6, 0xffffff)
+
+    // brillo
+    this.add.circle(
+      x - 18,
+      y - 20,
+      15,
+      0xffffff,
+      0.35
+    )
+
+    boton.on('pointerover', () => {
+      boton.setScale(1.08)
+    })
+
+    boton.on('pointerout', () => {
+      boton.setScale(1)
+    })
+
+    return boton
   }
 }
 
